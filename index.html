@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conjunctions & Prepositions Flashcards</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- React & ReactDOM -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  
+  <!-- Babel for JSX -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    /* Custom Highlighting Styles */
+    .ex-hl {
+      background-color: #fef08a; /* Yellow highlighter */
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+      color: #b45309; /* Dark orange/brown text for contrast */
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .usage-label {
+      background-color: #e2e8f0;
+      color: #475569;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 8px;
+      display: inline-block;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <div id="root" class="flex-grow flex flex-col"></div>
+
+  <!-- Universal CSS Watermark -->
+  <div style="position: fixed; top: 16px; right: 20px; color: rgba(251, 146, 60, 0.6); font-weight: 800; font-size: 1.1rem; text-align: right; line-height: 1.3; letter-spacing: 0.05em; pointer-events: none; user-select: none; z-index: 9999;">
+    ELL Class<br>with Ms. Hana
+  </div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    // SVG Icons
+    const VolumeIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+    );
+
+    const ArrowLeft = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+    );
+
+    const ArrowRight = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    );
+
+    const CircleIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+      </svg>
+    );
+
+    const XIcon = () => (
+      <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    );
+
+    // Conjunctions & Prepositions Vocabulary Data (Grammar Checked & Refined)
+    const vocabData = [
+      // Coordinating Conjunctions
+      { word: "for", pron: "/fɔːr/", kr: "~왜냐하면 (이유), ~동안 (시간), ~을 위해 (목적)", cn: "因为 (yīn wèi), 长达 (cháng dá), 为了 (wèi le)", jp: "なぜなら (なぜなら), ～の間 (～のあいだ), ～のために (～のために)", ex: "<span class='usage-label'>reason</span> I decided to rest, <span class='ex-hl'>for</span> I was very tired.<br/><span class='text-sm text-slate-500 font-normal italic tracking-normal mt-1 block'>*Note: Using \"for\" to mean \"because\" is very formal and mostly used in written English, rarely in everyday speaking.</span><br/><span class='usage-label'>time</span> I slept <span class='ex-hl'>for</span> ten hours.<br/><br/><span class='usage-label'>purpose</span> This gift is <span class='ex-hl'>for</span> you." },
+      { word: "and", pron: "/ænd/", kr: "그리고", cn: "和 (hé)", jp: "そして (そして)", ex: "I like apples <span class='ex-hl'>and</span> bananas." },
+      { word: "nor", pron: "/nɔːr/", kr: "~도 또한 아니다", cn: "也不 (yě bù)", jp: "～もまた～ない (～もまた～ない)", ex: "I do not like tea, <span class='ex-hl'>nor</span> do I like coffee." },
+      { word: "but", pron: "/bʌt/", kr: "그러나, 하지만", cn: "但是 (dàn shì)", jp: "しかし (しかし)", ex: "I ran fast, <span class='ex-hl'>but</span> I missed the bus." },
+      { word: "or", pron: "/ɔːr/", kr: "혹은, 또는", cn: "或者 (huò zhě)", jp: "または (または)", ex: "You can have tea <span class='ex-hl'>or</span> milk." },
+      { word: "yet", pron: "/jɛt/", kr: "그렇지만, 그럼에도 불구하고", cn: "然而 (rán ér)", jp: "それにもかかわらず", ex: "It was raining, <span class='ex-hl'>yet</span> we went outside." },
+      { word: "so", pron: "/soʊ/", kr: "그래서", cn: "所以 (suǒ yǐ)", jp: "だから (だから)", ex: "I was tired, <span class='ex-hl'>so</span> I went to sleep." },
+      
+      // Subordinating Conjunctions
+      { word: "because", pron: "/bɪˈkɒz/", kr: "~때문에", cn: "因为 (yīn wèi)", jp: "～だから (～だから)", ex: "I am happy <span class='ex-hl'>because</span> today is my birthday." },
+      { word: "since", pron: "/sɪns/", kr: "~이후로 (시간), ~때문에 (이유)", cn: "自从 (zì cóng), 既然 (jì rán)", jp: "～以来 (～いらい), ～なので (～なので)", ex: "<span class='usage-label'>time</span> I have lived here <span class='ex-hl'>since</span> 2020.<br/><br/><span class='usage-label'>reason</span> <span class='ex-hl'>Since</span> it is cold, wear a jacket." },
+      { word: "as", pron: "/æz/", kr: "~할 때 (시간), ~때문에 (이유), ~로서 (자격)", cn: "当...时 (dāng...shí), 因为 (yīn wèi), 作为 (zuò wéi)", jp: "～する時 (～するとき), ～なので (～なので), ～として (～として)", ex: "<span class='usage-label'>time</span> I saw him <span class='ex-hl'>as</span> I was leaving.<br/><br/><span class='usage-label'>reason</span> <span class='ex-hl'>As</span> it was raining, we stayed home.<br/><br/><span class='usage-label'>role</span> She works <span class='ex-hl'>as</span> a teacher." },
+      { word: "although", pron: "/ɔːlˈðoʊ/", kr: "비록 ~일지라도", cn: "虽然 (suī rán)", jp: "～だけれども (～だけれども)", ex: "<span class='ex-hl'>Although</span> he was small, he was very strong." },
+      { word: "though", pron: "/ðoʊ/", kr: "비록 ~일지라도, ~지만", cn: "尽管 (jǐn guǎn)", jp: "～だけれども (～だけれども)", ex: "I liked the movie, <span class='ex-hl'>though</span> it was long." },
+      { word: "even though", pron: "/ˈiːvən ðoʊ/", kr: "~임에도 불구하고", cn: "即使 (jí shǐ)", jp: "～であるのに (～であるのに)", ex: "<span class='ex-hl'>Even though</span> I was full, I still ate dessert." },
+      { word: "even if", pron: "/ˈiːvən ɪf/", kr: "비록 ~해도", cn: "即使 (jí shǐ)", jp: "たとえ～でも (たとえ～でも)", ex: "I will go to the park <span class='ex-hl'>even if</span> it rains." },
+      { word: "if", pron: "/ɪf/", kr: "만약 ~라면", cn: "如果 (rú guǒ)", jp: "もし～なら (もし～なら)", ex: "<span class='ex-hl'>If</span> you study hard, you will pass the test." },
+      { word: "unless", pron: "/ənˈlɛs/", kr: "만약 ~하지 않는다면", cn: "除非 (chú fēi)", jp: "もし～でなければ (もし～でなければ)", ex: "You cannot play outside <span class='ex-hl'>unless</span> you finish your homework." },
+      { word: "when", pron: "/wɛn/", kr: "~할 때", cn: "当...时 (dāng...shí)", jp: "～する時 (～するとき)", ex: "I will call you <span class='ex-hl'>when</span> I get home." },
+      { word: "while", pron: "/waɪl/", kr: "~하는 동안 (시간), ~인 반면에 (대조)", cn: "当...时候 (dāng...shí hòu), 然而 (rán ér)", jp: "～する間に (～するあいだに), 一方で (いっぽうで)", ex: "<span class='usage-label'>time</span> I read a book <span class='ex-hl'>while</span> I was waiting.<br/><br/><span class='usage-label'>contrast</span> I like apples, <span class='ex-hl'>while</span> he likes bananas." },
+      { word: "before", pron: "/bɪˈfɔːr/", kr: "~하기 전에", cn: "在...之前 (zài...zhī qián)", jp: "～の前に (～のまえに)", ex: "Wash your hands <span class='ex-hl'>before</span> you eat." },
+      { word: "after", pron: "/ˈæftər/", kr: "~한 후에", cn: "在...之后 (zài...zhī hòu)", jp: "～の後に (～のあとに)", ex: "We will play <span class='ex-hl'>after</span> lunch." },
+      { word: "until / till", pron: "/ənˈtɪl/", kr: "~할 때까지", cn: "直到...为止 (zhí dào...wéi zhǐ)", jp: "～まで (～まで)", ex: "Wait here <span class='ex-hl'>until</span> I come back." },
+      { word: "whenever", pron: "/wɛnˈɛvər/", kr: "~할 때마다", cn: "每当 (měi dāng)", jp: "～する時はいつでも (～するときはいつでも)", ex: "I smile <span class='ex-hl'>whenever</span> I see a puppy." },
+      { word: "wherever", pron: "/wɛrˈɛvər/", kr: "~하는 곳은 어디든", cn: "无论哪里 (wú lùn nǎ lǐ)", jp: "どこへでも (どこへでも)", ex: "I will follow you <span class='ex-hl'>wherever</span> you go." },
+      { word: "as soon as", pron: "/æz suːn æz/", kr: "~하자마자", cn: "一...就 (yī...jiù)", jp: "～するとすぐに (～するとすぐに)", ex: "I ran to the door <span class='ex-hl'>as soon as</span> I heard the bell." },
+      { word: "so that", pron: "/soʊ ðæt/", kr: "~할 수 있도록, ~하기 위해서", cn: "为了 (wèi le)", jp: "～するように (～するように)", ex: "Speak loudly <span class='ex-hl'>so that</span> everyone can hear you." },
+      
+      // Correlative Conjunctions
+      { word: "both A and B", pron: "/boʊθ eɪ ænd biː/", kr: "A와 B 둘 다", cn: "A和B都 (A hé B dōu)", jp: "AとBの両方 (A と B のりょうほう)", ex: "I like <span class='ex-hl'>both</span> math <span class='ex-hl'>and</span> science." },
+      { word: "either A or B", pron: "/ˈiːðər eɪ ɔːr biː/", kr: "A나 B 둘 중 하나", cn: "要么A要么B (yào me A yào me B)", jp: "AかBのどちらか (A か B のどちらか)", ex: "You can choose <span class='ex-hl'>either</span> cake <span class='ex-hl'>or</span> ice cream." },
+      { word: "neither A nor B", pron: "/ˈniːðər eɪ nɔːr biː/", kr: "A도 B도 아닌", cn: "既不是A也不是B (jì bù shì A yě bù shì B)", jp: "AでもBでもない (A でも B でもない)", ex: "He likes <span class='ex-hl'>neither</span> rain <span class='ex-hl'>nor</span> snow." },
+      { word: "not only A but also B", pron: "/nɒt ˈoʊnli eɪ bʌt ˈɔːlsoʊ biː/", kr: "A뿐만 아니라 B도", cn: "不仅A而且B (bù jǐn A ér qiě B)", jp: "AだけでなくBも (A だけでなく B も)", ex: "She is <span class='ex-hl'>not only</span> smart <span class='ex-hl'>but also</span> kind." },
+      
+      // Academic Connectors
+      { word: "therefore", pron: "/ˈðɛrˌfɔːr/", kr: "따라서, 그러므로", cn: "因此 (yīn cǐ)", jp: "したがって (したがって)", ex: "It is very cold outside; <span class='ex-hl'>therefore</span>, you need a heavy coat." },
+      { word: "however", pron: "/haʊˈɛvər/", kr: "그러나", cn: "然而 (rán ér)", jp: "しかしながら (しかしながら)", ex: "I love sunny days. <span class='ex-hl'>However</span>, we need rain for the plants." },
+      { word: "moreover", pron: "/mɔːrˈoʊvər/", kr: "게다가", cn: "此外 (cǐ wài)", jp: "その上 (そのうえ)", ex: "Reading is fun; <span class='ex-hl'>moreover</span>, it helps you learn new words." },
+      { word: "furthermore", pron: "/ˈfɜːrðərˌmɔːr/", kr: "더 나아가서", cn: "此外 (cǐ wài)", jp: "さらに (さらに)", ex: "Eating vegetables is healthy. <span class='ex-hl'>Furthermore</span>, they taste good." },
+      { word: "in addition", pron: "/ɪn əˈdɪʃən/", kr: "추가로", cn: "另外 (lìng wài)", jp: "加えて (くわえて)", ex: "I finished my homework. <span class='ex-hl'>In addition</span>, I cleaned my room." },
+      { word: "on the other hand", pron: "/ɒn ðə ˈʌðər hænd/", kr: "반면에", cn: "另一方面 (lìng yī fāng miàn)", jp: "一方で (いっぽうで)", ex: "Winter is very cold. <span class='ex-hl'>On the other hand</span>, summer is very hot." },
+      { word: "as a result", pron: "/æz ə rɪˈzʌlt/", kr: "결과적으로", cn: "结果 (jié guǒ)", jp: "結果として (けっかとして)", ex: "He studied hard. <span class='ex-hl'>As a result</span>, he got a good grade." },
+      { word: "for example", pron: "/fɔːr ɪɡˈzæmpəl/", kr: "예를 들어", cn: "例如 (lì rú)", jp: "例えば (たとえば)", ex: "I like sweet fruits. <span class='ex-hl'>For example</span>, I love strawberries." },
+      { word: "in fact", pron: "/ɪn fækt/", kr: "사실은", cn: "事实上 (shì shí shàng)", jp: "実際には (じっさいには)", ex: "It looks like a fish. <span class='ex-hl'>In fact</span>, it is a mammal." },
+      { word: "instead", pron: "/ɪnˈstɛd/", kr: "대신에", cn: "代替 (dài tì)", jp: "代わりに (かわりに)", ex: "I didn't buy juice. I bought water <span class='ex-hl'>instead</span>." },
+
+      // Prepositions (Combined Place, Time, Direction)
+      { word: "in", pron: "/ɪn/", kr: "~안에 (장소), ~에 (시간)", cn: "在...里面 (zài...lǐ miàn), 在...期间 (zài...qī jiān)", jp: "～の中に (～のなかに), ～に (～に)", ex: "<span class='usage-label'>place</span> The cat is <span class='ex-hl'>in</span> the box.<br/><br/><span class='usage-label'>time</span> We go to school <span class='ex-hl'>in</span> the morning." },
+      { word: "on", pron: "/ɒn/", kr: "~위에 표면 (장소), ~에 (날짜/요일)", cn: "在...上面 (zài...shàng miàn), 在...日期 (zài...rì qī)", jp: "～の上に (～のうえに), ～に (～に)", ex: "<span class='usage-label'>place</span> The book is <span class='ex-hl'>on</span> the table.<br/><br/><span class='usage-label'>time</span> I will see you <span class='ex-hl'>on</span> Monday." },
+      { word: "at", pron: "/æt/", kr: "~에 (특정 장소), ~에 (정확한 시각)", cn: "在...地点 (zài...dì diǎn), 在...时刻 (zài...shí kè)", jp: "～で (～で), ～に (～に)", ex: "<span class='usage-label'>place</span> She is waiting <span class='ex-hl'>at</span> the bus stop.<br/><br/><span class='usage-label'>time</span> The movie starts <span class='ex-hl'>at</span> 3 PM." },
+      { word: "under", pron: "/ˈʌndər/", kr: "~아래에", cn: "在...下面 (zài...xià miàn)", jp: "～の下に (～のしたに)", ex: "The dog is sleeping <span class='ex-hl'>under</span> the desk." },
+      { word: "over", pron: "/ˈoʊvər/", kr: "~너머, ~위에 (덮고 있거나 떨어진)", cn: "在...上方 (zài...shàng fāng)", jp: "～を越えて (～をこえて)", ex: "The bird flew <span class='ex-hl'>over</span> the house." },
+      { word: "above", pron: "/əˈbʌv/", kr: "~보다 위에", cn: "在...之上 (zài...zhī shàng)", jp: "～より上に (～よりうえに)", ex: "The picture hangs <span class='ex-hl'>above</span> the bed." },
+      { word: "below", pron: "/bɪˈloʊ/", kr: "~보다 아래에", cn: "在...之下 (zài...zhī xià)", jp: "～より下に (～よりしたに)", ex: "The temperature dropped <span class='ex-hl'>below</span> zero." },
+      { word: "behind", pron: "/bɪˈhaɪnd/", kr: "~뒤에", cn: "在...后面 (zài...hòu miàn)", jp: "～の後ろに (～のうしろに)", ex: "The boy hid <span class='ex-hl'>behind</span> the tree." },
+      { word: "in front of", pron: "/ɪn frʌnt ɒv/", kr: "~앞에", cn: "在...前面 (zài...qián miàn)", jp: "～の前に (～のまえに)", ex: "There is a car <span class='ex-hl'>in front of</span> the house." },
+      { word: "next to", pron: "/nɛkst tuː/", kr: "~옆에", cn: "在...旁边 (zài...páng biān)", jp: "～の隣に (～のとなりに)", ex: "I sit <span class='ex-hl'>next to</span> my best friend." },
+      { word: "beside", pron: "/bɪˈsaɪd/", kr: "~곁에, ~옆에", cn: "在...旁边 (zài...páng biān)", jp: "～のそばに (～のそばに)", ex: "The chair is <span class='ex-hl'>beside</span> the window." },
+      { word: "between", pron: "/bɪˈtwiːn/", kr: "(둘) 사이에", cn: "在...之间 (zài...zhī jiān)", jp: "～の間に (～のあいだに)", ex: "The letter 'B' is <span class='ex-hl'>between</span> 'A' and 'C'." },
+      { word: "among", pron: "/əˈmʌŋ/", kr: "(셋 이상) 사이에, 중에", cn: "在...之中 (zài...zhī zhōng)", jp: "～の中に (～のなかに)", ex: "I found my pen <span class='ex-hl'>among</span> the books." },
+      { word: "inside", pron: "/ɪnˈsaɪd/", kr: "안쪽에", cn: "在...里面 (zài...lǐ miàn)", jp: "内側に (うちがわに)", ex: "It is warm <span class='ex-hl'>inside</span> the house." },
+      { word: "outside", pron: "/ˈaʊtˌsaɪd/", kr: "바깥에", cn: "在...外面 (zài...wài miàn)", jp: "外側に (そとがわに)", ex: "We play games <span class='ex-hl'>outside</span>." },
+      { word: "against", pron: "/əˈɡɛnst/", kr: "~에 기대어, ~에 맞서서", cn: "靠着, 反对 (kào zhe, fǎn duì)", jp: "～に寄りかかって (～によりかかって)", ex: "Lean the bike <span class='ex-hl'>against</span> the wall." },
+      { word: "beneath", pron: "/bɪˈniːθ/", kr: "~의 바로 밑에", cn: "在...正下方 (zài...zhèng xià fāng)", jp: "～の下に (～のしたに)", ex: "The treasure is buried <span class='ex-hl'>beneath</span> the sand." },
+      { word: "beyond", pron: "/bɪˈjɒnd/", kr: "~을 넘어, ~너머에", cn: "超越 (chāo yuè)", jp: "～の向こうに (～のむこうに)", ex: "The mountains are <span class='ex-hl'>beyond</span> the river." },
+      
+      { word: "to", pron: "/tuː/", kr: "~로, ~을 향해", cn: "向, 去 (xiàng, qù)", jp: "～へ (～へ)", ex: "We walk <span class='ex-hl'>to</span> the park." },
+      { word: "toward(s)", pron: "/tɔːrd(z)/", kr: "~을 향하여", cn: "朝着 (cháo zhe)", jp: "～に向かって (～にむかって)", ex: "The dog ran <span class='ex-hl'>toward</span> me." },
+      { word: "into", pron: "/ˈɪntuː/", kr: "~안으로", cn: "进入 (jìn rù)", jp: "～の中へ (～のなかへ)", ex: "The frog jumped <span class='ex-hl'>into</span> the pond." },
+      { word: "out of", pron: "/aʊt ɒv/", kr: "~밖으로", cn: "从...出来 (cóng...chū lái)", jp: "～から外へ (～からそとへ)", ex: "The bird flew <span class='ex-hl'>out of</span> the cage." },
+      { word: "through", pron: "/θruː/", kr: "~을 통과하여", cn: "穿过 (chuān guò)", jp: "～を通り抜けて (～をとおぬけて)", ex: "The train goes <span class='ex-hl'>through</span> the tunnel." },
+      { word: "across", pron: "/əˈkrɒs/", kr: "~을 가로질러", cn: "穿过, 横跨 (chuān guò, héng kuà)", jp: "～を横切って (～をよこぎって)", ex: "Walk safely <span class='ex-hl'>across</span> the street." },
+      { word: "along", pron: "/əˈlɒŋ/", kr: "~을 따라", cn: "沿着 (yán zhe)", jp: "～に沿って (～にそって)", ex: "We walked <span class='ex-hl'>along</span> the beach." },
+      { word: "around", pron: "/əˈraʊnd/", kr: "~주변에", cn: "在...周围 (zài...zhōu wéi)", jp: "～の周りに (～のまわりに)", ex: "The earth goes <span class='ex-hl'>around</span> the sun." },
+      { word: "onto", pron: "/ˈɒntuː/", kr: "~위로", cn: "到...上面 (dào...shàng miàn)", jp: "～の上へ (～のうえへ)", ex: "The cat jumped <span class='ex-hl'>onto</span> the roof." },
+      { word: "up", pron: "/ʌp/", kr: "위로", cn: "向上 (xiàng shàng)", jp: "上へ (うえへ)", ex: "He climbed <span class='ex-hl'>up</span> the ladder." },
+      { word: "down", pron: "/daʊn/", kr: "아래로", cn: "向下 (xiàng xià)", jp: "下へ (したへ)", ex: "The ball rolled <span class='ex-hl'>down</span> the hill." },
+      { word: "past", pron: "/pæst/", kr: "~을 지나서", cn: "经过 (jīng guò)", jp: "～を過ぎて (～をすぎて)", ex: "We drove <span class='ex-hl'>past</span> the big tree." },
+      
+      { word: "during", pron: "/ˈdjʊərɪŋ/", kr: "~하는 동안", cn: "在...期间 (zài...qī jiān)", jp: "～の間に (～のあいだに)", ex: "We stayed quiet <span class='ex-hl'>during</span> the movie." },
+      { word: "by", pron: "/baɪ/", kr: "~까지 (시간 완료), ~에 의하여 (수단)", cn: "在...之前 (zài...zhī qián), 乘坐 (chéng zuò)", jp: "～までに (～までに), ～によって (～によって)", ex: "<span class='usage-label'>time</span> Finish your work <span class='ex-hl'>by</span> 5 PM.<br/><br/><span class='usage-label'>method</span> I go to school <span class='ex-hl'>by</span> bus." },
+      { word: "from", pron: "/frɒm/", kr: "~부터, ~로부터", cn: "从 (cóng)", jp: "～から (～から)", ex: "I got a letter <span class='ex-hl'>from</span> my friend." },
+      { word: "within", pron: "/wɪˈðɪn/", kr: "~이내에", cn: "在...之内 (zài...zhī nèi)", jp: "～以内に (～いないに)", ex: "You must finish the quiz <span class='ex-hl'>within</span> ten minutes." },
+      
+      { word: "with", pron: "/wɪð/", kr: "~와 함께, ~을 가지고", cn: "和, 用 (hé, yòng)", jp: "～と一緒に (～といっしょに)", ex: "I play outside <span class='ex-hl'>with</span> my friends." },
+      { word: "without", pron: "/wɪˈðaʊt/", kr: "~없이", cn: "没有 (méi yǒu)", jp: "～なしで (～なしで)", ex: "I like to drink tea <span class='ex-hl'>without</span> sugar." },
+      { word: "about", pron: "/əˈbaʊt/", kr: "~에 관하여", cn: "关于 (guān yú)", jp: "～について (～について)", ex: "This book is <span class='ex-hl'>about</span> space and planets." },
+      { word: "of", pron: "/ɒv/", kr: "~의", cn: "的 (de)", jp: "～の (～の)", ex: "Would you like a piece <span class='ex-hl'>of</span> cake?" },
+      { word: "like", pron: "/laɪk/", kr: "~처럼", cn: "像 (xiàng)", jp: "～のように (～のように)", ex: "He swims very fast, <span class='ex-hl'>like</span> a fish." }
+    ];
+
+    function App() {
+      const [mainIndex, setMainIndex] = useState(0);
+      const [isFlipped, setIsFlipped] = useState(false);
+      const [highestMainIndex, setHighestMainIndex] = useState(0); 
+      
+      // Review Logic States
+      const [inReviewSession, setInReviewSession] = useState(false);
+      const [reviewQueue, setReviewQueue] = useState([]);
+      const [reviewIndex, setReviewIndex] = useState(0);
+
+      // Current Context
+      const currentWordList = inReviewSession ? reviewQueue : vocabData;
+      const currentIndex = inReviewSession ? reviewIndex : mainIndex;
+      const currentWord = currentWordList[currentIndex];
+
+      const isEndOfMain = !inReviewSession && mainIndex >= vocabData.length;
+
+      const playTTS = (e) => {
+        e.stopPropagation();
+        if ('speechSynthesis' in window) {
+          const cleanWord = currentWord.word.replace(/\([^)]*\)/g, '').trim();
+          const utterance = new SpeechSynthesisUtterance(cleanWord);
+          utterance.lang = 'en-US';
+          utterance.rate = 0.85;
+          window.speechSynthesis.speak(utterance);
+        } else {
+          alert("TTS is not supported in this browser.");
+        }
+      };
+
+      const handlePrev = () => {
+        setIsFlipped(false);
+        if (inReviewSession) {
+          setReviewIndex((prev) => (prev - 1 + reviewQueue.length) % reviewQueue.length);
+        } else {
+          setMainIndex((prev) => Math.max(0, prev - 1));
+        }
+      };
+
+      const handleNext = () => {
+        setIsFlipped(false);
+        if (inReviewSession) {
+          setReviewIndex((prev) => (prev + 1) % reviewQueue.length);
+        } else {
+          setMainIndex((prev) => Math.min(vocabData.length, prev + 1));
+        }
+      };
+
+      const handleO = () => {
+        setIsFlipped(false);
+        if (inReviewSession) {
+          const newQueue = reviewQueue.filter((_, idx) => idx !== reviewIndex);
+          setReviewQueue(newQueue);
+          if (newQueue.length === 0) setInReviewSession(false);
+          else setReviewIndex((prev) => prev % newQueue.length);
+        } else {
+          setHighestMainIndex((prev) => Math.max(prev, mainIndex + 1));
+          setMainIndex((prev) => prev + 1);
+        }
+      };
+
+      const handleX = () => {
+        setIsFlipped(false);
+        if (inReviewSession) {
+          setReviewIndex((prev) => (prev + 1) % reviewQueue.length);
+        } else {
+          setHighestMainIndex((prev) => Math.max(prev, mainIndex + 1));
+          const newReviewQueue = [...reviewQueue, vocabData[mainIndex]];
+          setReviewQueue(newReviewQueue);
+          
+          if (newReviewQueue.length === 5) {
+            setInReviewSession(true);
+            setReviewIndex(0);
+            setMainIndex((prev) => prev + 1);
+          } else {
+            setMainIndex((prev) => prev + 1);
+          }
+        }
+      };
+
+      const resetAll = () => {
+        setMainIndex(0);
+        setInReviewSession(false);
+        setReviewQueue([]);
+        setReviewIndex(0);
+        setIsFlipped(false);
+        setHighestMainIndex(0);
+      };
+
+      // Component to render 3-Language Translations beautifully
+      const TranslationBox = ({ langCode, colorTheme, fullText }) => {
+        // Since we combined meanings, we just output the full translated text.
+        return (
+          <div className={`flex flex-col sm:flex-row items-center sm:items-start gap-3 p-3 sm:p-4 rounded-xl border-2 ${colorTheme.bg} ${colorTheme.border}`}>
+            <span className={`px-2 py-1 ${colorTheme.badgeBg} ${colorTheme.text} font-black rounded-lg text-sm tracking-widest shrink-0 mt-0.5`}>
+              {langCode}
+            </span>
+            <div className={`text-lg sm:text-xl font-extrabold ${colorTheme.text} leading-snug break-keep w-full`}>
+              {fullText}
+            </div>
+          </div>
+        );
+      };
+
+      const colorThemes = {
+        kr: { bg: 'bg-blue-50', border: 'border-blue-200', badgeBg: 'bg-blue-200', text: 'text-blue-900' },
+        cn: { bg: 'bg-red-50', border: 'border-red-200', badgeBg: 'bg-red-200', text: 'text-red-900' },
+        jp: { bg: 'bg-emerald-50', border: 'border-emerald-200', badgeBg: 'bg-emerald-200', text: 'text-emerald-900' }
+      };
+
+      if (isEndOfMain) {
+        return (
+          <div className="flex flex-col items-center justify-center min-h-screen p-6 font-sans">
+            <h1 className="text-5xl font-bold text-blue-700 mb-6">Mastered! 🎉</h1>
+            <p className="text-xl text-slate-600 mb-10 font-medium">You have completed all conjunctions and prepositions.</p>
+            <button 
+              onClick={resetAll}
+              className="px-8 py-4 bg-blue-600 text-white rounded-2xl shadow-lg hover:bg-blue-700 font-bold text-xl transition"
+            >
+              Start Over
+            </button>
+          </div>
+        );
+      }
+
+      return (
+        <div className="flex flex-col items-center py-10 px-4 sm:px-8 font-sans">
+          
+          {/* Header & Instructions */}
+          <div className="w-full max-w-4xl text-center mb-6">
+            <h1 className="text-3xl sm:text-4xl font-black text-slate-800 mb-2">Connectors & Prepositions</h1>
+            <p className="text-sm text-slate-500 mb-5 font-bold">
+              Click the card to flip. Use 'O' if you know the word, 'X' if you don't.
+            </p>
+
+            {/* Status Bar */}
+            <div className={`p-4 rounded-2xl shadow-sm border-2 flex flex-col sm:flex-row items-center justify-between gap-4 transition-colors ${inReviewSession ? 'bg-orange-50 border-orange-400' : 'bg-white border-slate-200'}`}>
+              <div className="flex flex-col text-left">
+                <span className={`font-extrabold text-lg sm:text-xl ${inReviewSession ? 'text-orange-600' : 'text-slate-700'}`}>
+                  {inReviewSession ? "Review Mode Active! (5 Missed Words)" : "Main Learning Mode"}
+                </span>
+                <span className="text-xs sm:text-sm text-slate-500 font-bold">
+                  {inReviewSession 
+                    ? "You must answer 'O' for all these words to continue."
+                    : "Collect 5 'X' marks to trigger a review session."}
+                </span>
+              </div>
+              
+              <div className="flex items-center gap-2">
+                {!inReviewSession && (
+                  <div className="flex gap-1.5">
+                    {[...Array(5)].map((_, i) => (
+                      <div 
+                        key={i} 
+                        className={`w-5 h-5 rounded-full border-2 ${i < reviewQueue.length ? 'bg-red-500 border-red-500' : 'bg-slate-100 border-slate-300'}`}
+                      />
+                    ))}
+                  </div>
+                )}
+                {inReviewSession && (
+                  <div className="text-orange-700 font-bold bg-orange-200 px-4 py-1.5 rounded-full text-sm">
+                    {reviewQueue.length} words left
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Progress Counter */}
+          <div className="text-slate-500 font-bold mb-4 uppercase tracking-widest text-sm">
+            {inReviewSession 
+              ? `Review Card ${reviewIndex + 1} of ${reviewQueue.length}`
+              : `Card ${mainIndex + 1} of ${vocabData.length}`}
+          </div>
+
+          {/* Flashcard Area */}
+          <div 
+            className="w-full max-w-4xl h-auto min-h-[500px] cursor-pointer perspective-1000"
+            onClick={() => setIsFlipped(!isFlipped)}
+          >
+            {!isFlipped ? (
+              // FRONT OF CARD
+              <div className="relative w-full h-full min-h-[500px] bg-white rounded-3xl shadow-xl border-2 border-slate-200 flex flex-col items-center justify-center p-8 text-center transition-transform">
+                <button 
+                  onClick={playTTS}
+                  className="absolute top-6 right-6 p-4 bg-blue-50 text-blue-600 rounded-full hover:bg-blue-100 hover:text-blue-700 transition"
+                  title="Listen to pronunciation"
+                >
+                  <VolumeIcon />
+                </button>
+                <h2 className="text-6xl sm:text-7xl md:text-8xl font-extrabold text-slate-800 mb-6 px-4">
+                  {currentWord.word}
+                </h2>
+                <p className="text-3xl sm:text-4xl text-slate-400 font-serif italic">
+                  {currentWord.pron}
+                </p>
+                <p className="absolute bottom-6 text-slate-400 text-base font-bold uppercase tracking-widest">Click to flip</p>
+              </div>
+            ) : (
+              // BACK OF CARD
+              <div className="relative w-full h-full min-h-[500px] bg-white rounded-3xl shadow-xl border-2 border-slate-200 flex flex-col p-6 sm:p-10 justify-between transition-transform">
+                
+                {/* 3-Language Translations (Color Coded) */}
+                <div className="flex flex-col gap-3 mb-6">
+                  <TranslationBox langCode="KR" colorTheme={colorThemes.kr} fullText={currentWord.kr} />
+                  <TranslationBox langCode="CN" colorTheme={colorThemes.cn} fullText={currentWord.cn} />
+                  <TranslationBox langCode="JP" colorTheme={colorThemes.jp} fullText={currentWord.jp} />
+                </div>
+                
+                {/* Example Sentences with usages */}
+                <div className="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 sm:p-8 mb-4 text-left pb-12">
+                   <span className="font-black uppercase tracking-widest text-slate-400 text-sm block mb-4 border-b-2 border-slate-200 pb-2">Examples</span>
+                   <div className="text-xl sm:text-2xl leading-loose font-serif text-slate-800" dangerouslySetInnerHTML={{ __html: currentWord.ex }} />
+                </div>
+
+                <p className="absolute bottom-4 left-0 right-0 text-center text-slate-400 text-base font-bold uppercase tracking-widest">Click to flip back</p>
+              </div>
+            )}
+          </div>
+
+          {/* Control Buttons */}
+          <div className="flex items-center justify-between w-full max-w-4xl mt-10 px-2">
+            <button 
+              onClick={handlePrev}
+              disabled={currentIndex === 0 && !inReviewSession}
+              className="flex items-center gap-2 px-6 py-4 bg-white text-slate-600 font-extrabold text-xl rounded-2xl shadow-sm border-2 border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+            >
+              <ArrowLeft /> Prev
+            </button>
+
+            <div className="flex gap-6 sm:gap-10">
+              <button 
+                onClick={handleO}
+                className="w-24 h-24 bg-green-500 text-white rounded-full flex items-center justify-center shadow-lg border-b-8 border-green-700 hover:bg-green-600 hover:mt-1 hover:border-b-4 active:border-b-0 active:translate-y-2 transition-all duration-100"
+                title="I know this word"
+              >
+                <CircleIcon />
+              </button>
+              
+              <button 
+                onClick={handleX}
+                className="w-24 h-24 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg border-b-8 border-red-700 hover:bg-red-600 hover:mt-1 hover:border-b-4 active:border-b-0 active:translate-y-2 transition-all duration-100"
+                title="I don't know this word"
+              >
+                <XIcon />
+              </button>
+            </div>
+
+            <button 
+              onClick={handleNext}
+              disabled={inReviewSession || mainIndex >= highestMainIndex}
+              title={inReviewSession || mainIndex >= highestMainIndex ? "Press O or X to continue" : "Next card"}
+              className="flex items-center gap-2 px-6 py-4 bg-white text-slate-600 font-extrabold text-xl rounded-2xl shadow-sm border-2 border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+            >
+              Next <ArrowRight />
+            </button>
+          </div>
+          
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+
+</body>
+</html>
