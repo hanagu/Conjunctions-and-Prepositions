@@ -42,12 +42,37 @@
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-  <div id="root" class="flex-grow flex flex-col"></div>
-
-  <!-- Universal CSS Watermark -->
-  <div style="position: fixed; top: 16px; right: 20px; color: rgba(251, 146, 60, 0.6); font-weight: 800; font-size: 1.1rem; text-align: right; line-height: 1.3; letter-spacing: 0.05em; pointer-events: none; user-select: none; z-index: 9999;">
-    ELL Class<br>with Ms. Hana
+  <!-- Smart Copyright & Contact Badge (Hover to expand) -->
+  <div class="fixed top-4 right-4 z-[9999] group flex flex-col items-end font-sans">
+    <!-- Collapsed Badge -->
+    <div class="bg-orange-500 text-white font-bold text-sm sm:text-base px-4 py-2 rounded-full shadow-md cursor-help opacity-90 group-hover:opacity-100 transition-opacity flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+      © Ms. Hana
+    </div>
+    
+    <!-- Expanded Info Box -->
+    <div class="mt-2 w-72 sm:w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 text-sm text-slate-600 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform scale-95 group-hover:scale-100 origin-top-right">
+      <h3 class="font-black text-slate-800 text-base mb-2 border-b border-slate-100 pb-2">© Hana (Hyuna) Gu</h3>
+      <ul class="space-y-2 mb-4 text-xs sm:text-sm">
+        <li class="flex items-start gap-2">
+          <span class="text-green-500 font-bold">✓</span>
+          <span>Free for <b>student self-study</b> and practice.</span>
+        </li>
+        <li class="flex items-start gap-2">
+          <span class="text-red-500 font-bold">✗</span>
+          <span><b>Classroom use by other educators</b> requires explicit permission.</span>
+        </li>
+      </ul>
+      <div class="pt-3 border-t border-slate-100 text-xs sm:text-sm bg-slate-50 p-3 rounded-lg">
+        <p class="font-bold text-slate-700 mb-1">Need more levels or topics?</p>
+        <p>Contact for full access & licensing:<br>
+          <a href="mailto:hanagu.teaching@gmail.com" class="text-blue-600 font-bold hover:underline break-all">hanagu.teaching@gmail.com</a>
+        </p>
+      </div>
+    </div>
   </div>
+
+  <div id="root" class="flex-grow flex flex-col"></div>
 
   <script type="text/babel">
     const { useState, useEffect } = React;
@@ -88,98 +113,98 @@
       </svg>
     );
 
-    // Conjunctions & Prepositions Vocabulary Data (Grammar Checked & Refined)
+    // Conjunctions & Prepositions Vocabulary Data (Grammar Checked & Enriched with English Definitions)
     const vocabData = [
       // Coordinating Conjunctions
-      { word: "for", pron: "/fɔːr/", kr: "~왜냐하면 (이유), ~동안 (시간), ~을 위해 (목적)", cn: "因为 (yīn wèi), 长达 (cháng dá), 为了 (wèi le)", jp: "なぜなら (なぜなら), ～の間 (～のあいだ), ～のために (～のために)", ex: "<span class='usage-label'>reason</span> I decided to rest, <span class='ex-hl'>for</span> I was very tired.<br/><span class='text-sm text-slate-500 font-normal italic tracking-normal mt-1 block'>*Note: Using \"for\" to mean \"because\" is very formal and mostly used in written English, rarely in everyday speaking.</span><br/><span class='usage-label'>time</span> I slept <span class='ex-hl'>for</span> ten hours.<br/><br/><span class='usage-label'>purpose</span> This gift is <span class='ex-hl'>for</span> you." },
-      { word: "and", pron: "/ænd/", kr: "그리고", cn: "和 (hé)", jp: "そして (そして)", ex: "I like apples <span class='ex-hl'>and</span> bananas." },
-      { word: "nor", pron: "/nɔːr/", kr: "~도 또한 아니다", cn: "也不 (yě bù)", jp: "～もまた～ない (～もまた～ない)", ex: "I do not like tea, <span class='ex-hl'>nor</span> do I like coffee." },
-      { word: "but", pron: "/bʌt/", kr: "그러나, 하지만", cn: "但是 (dàn shì)", jp: "しかし (しかし)", ex: "I ran fast, <span class='ex-hl'>but</span> I missed the bus." },
-      { word: "or", pron: "/ɔːr/", kr: "혹은, 또는", cn: "或者 (huò zhě)", jp: "または (または)", ex: "You can have tea <span class='ex-hl'>or</span> milk." },
-      { word: "yet", pron: "/jɛt/", kr: "그렇지만, 그럼에도 불구하고", cn: "然而 (rán ér)", jp: "それにもかかわらず", ex: "It was raining, <span class='ex-hl'>yet</span> we went outside." },
-      { word: "so", pron: "/soʊ/", kr: "그래서", cn: "所以 (suǒ yǐ)", jp: "だから (だから)", ex: "I was tired, <span class='ex-hl'>so</span> I went to sleep." },
+      { word: "for", pron: "/fɔːr/", def: "because (used to introduce a formal reason), or showing a period of time or purpose", kr: "~왜냐하면 (이유), ~동안 (시간), ~을 위해 (목적)", cn: "因为 (yīn wèi), 长达 (cháng dá), 为了 (wèi le)", jp: "なぜなら (なぜなら), ～の間 (～のあいだ), ～のために (～のために)", ex: "<span class='usage-label'>reason</span> I decided to rest, <span class='ex-hl'>for</span> I was very tired.<br/><span class='text-sm text-slate-500 font-normal italic tracking-normal mt-1 block'>*Note: Using \"for\" to mean \"because\" is very formal and mostly used in written English, rarely in everyday speaking.</span><br/><span class='usage-label'>time</span> I slept <span class='ex-hl'>for</span> ten hours.<br/><br/><span class='usage-label'>purpose</span> This gift is <span class='ex-hl'>for</span> you." },
+      { word: "and", pron: "/ænd/", def: "joins two words, phrases, or sentences together", kr: "그리고", cn: "和 (hé)", jp: "그리고 (そして)", ex: "I like apples <span class='ex-hl'>and</span> bananas." },
+      { word: "nor", pron: "/nɔːr/", def: "used to introduce a second negative statement or option", kr: "~도 또한 아니다", cn: "也不 (yě bù)", jp: "～もまた～ない (～もまた～ない)", ex: "I do not like tea, <span class='ex-hl'>nor</span> do I like coffee." },
+      { word: "but", pron: "/bʌt/", def: "connects two ideas that are different or opposite", kr: "그러나, 하지만", cn: "但是 (dàn shì)", jp: "しかし (しかし)", ex: "I ran fast, <span class='ex-hl'>but</span> I missed the bus." },
+      { word: "or", pron: "/ɔːr/", def: "used to present a choice between two or more options", kr: "혹은, 또는", cn: "或者 (huò zhě)", jp: "または (または)", ex: "You can have tea <span class='ex-hl'>or</span> milk." },
+      { word: "yet", pron: "/jɛt/", def: "but, nevertheless, or at the same time", kr: "그렇지만, 그럼에도 불구하고", cn: "然而 (rán ér)", jp: "それにもかかわらず", ex: "It was raining, <span class='ex-hl'>yet</span> we went outside." },
+      { word: "so", pron: "/soʊ/", def: "for that reason, therefore, or as a result", kr: "그래서", cn: "所以 (suǒ yǐ)", jp: "だから (だから)", ex: "I was tired, <span class='ex-hl'>so</span> I went to sleep." },
       
       // Subordinating Conjunctions
-      { word: "because", pron: "/bɪˈkɒz/", kr: "~때문에", cn: "因为 (yīn wèi)", jp: "～だから (～だから)", ex: "I am happy <span class='ex-hl'>because</span> today is my birthday." },
-      { word: "since", pron: "/sɪns/", kr: "~이후로 (시간), ~때문에 (이유)", cn: "自从 (zì cóng), 既然 (jì rán)", jp: "～以来 (～いらい), ～なので (～なので)", ex: "<span class='usage-label'>time</span> I have lived here <span class='ex-hl'>since</span> 2020.<br/><br/><span class='usage-label'>reason</span> <span class='ex-hl'>Since</span> it is cold, wear a jacket." },
-      { word: "as", pron: "/æz/", kr: "~할 때 (시간), ~때문에 (이유), ~로서 (자격)", cn: "当...时 (dāng...shí), 因为 (yīn wèi), 作为 (zuò wéi)", jp: "～する時 (～するとき), ～なので (～なので), ～として (～として)", ex: "<span class='usage-label'>time</span> I saw him <span class='ex-hl'>as</span> I was leaving.<br/><br/><span class='usage-label'>reason</span> <span class='ex-hl'>As</span> it was raining, we stayed home.<br/><br/><span class='usage-label'>role</span> She works <span class='ex-hl'>as</span> a teacher." },
-      { word: "although", pron: "/ɔːlˈðoʊ/", kr: "비록 ~일지라도", cn: "虽然 (suī rán)", jp: "～だけれども (～だけれども)", ex: "<span class='ex-hl'>Although</span> he was small, he was very strong." },
-      { word: "though", pron: "/ðoʊ/", kr: "비록 ~일지라도, ~지만", cn: "尽管 (jǐn guǎn)", jp: "～だけれども (～だけれども)", ex: "I liked the movie, <span class='ex-hl'>though</span> it was long." },
-      { word: "even though", pron: "/ˈiːvən ðoʊ/", kr: "~임에도 불구하고", cn: "即使 (jí shǐ)", jp: "～であるのに (～であるのに)", ex: "<span class='ex-hl'>Even though</span> I was full, I still ate dessert." },
-      { word: "even if", pron: "/ˈiːvən ɪf/", kr: "비록 ~해도", cn: "即使 (jí shǐ)", jp: "たとえ～でも (たとえ～でも)", ex: "I will go to the park <span class='ex-hl'>even if</span> it rains." },
-      { word: "if", pron: "/ɪf/", kr: "만약 ~라면", cn: "如果 (rú guǒ)", jp: "もし～なら (もし～なら)", ex: "<span class='ex-hl'>If</span> you study hard, you will pass the test." },
-      { word: "unless", pron: "/ənˈlɛs/", kr: "만약 ~하지 않는다면", cn: "除非 (chú fēi)", jp: "もし～でなければ (もし～でなければ)", ex: "You cannot play outside <span class='ex-hl'>unless</span> you finish your homework." },
-      { word: "when", pron: "/wɛn/", kr: "~할 때", cn: "当...时 (dāng...shí)", jp: "～する時 (～するとき)", ex: "I will call you <span class='ex-hl'>when</span> I get home." },
-      { word: "while", pron: "/waɪl/", kr: "~하는 동안 (시간), ~인 반면에 (대조)", cn: "当...时候 (dāng...shí hòu), 然而 (rán ér)", jp: "～する間に (～するあいだに), 一方で (いっぽうで)", ex: "<span class='usage-label'>time</span> I read a book <span class='ex-hl'>while</span> I was waiting.<br/><br/><span class='usage-label'>contrast</span> I like apples, <span class='ex-hl'>while</span> he likes bananas." },
-      { word: "before", pron: "/bɪˈfɔːr/", kr: "~하기 전에", cn: "在...之前 (zài...zhī qián)", jp: "～の前に (～のまえに)", ex: "Wash your hands <span class='ex-hl'>before</span> you eat." },
-      { word: "after", pron: "/ˈæftər/", kr: "~한 후에", cn: "在...之后 (zài...zhī hòu)", jp: "～の後に (～のあとに)", ex: "We will play <span class='ex-hl'>after</span> lunch." },
-      { word: "until / till", pron: "/ənˈtɪl/", kr: "~할 때까지", cn: "直到...为止 (zhí dào...wéi zhǐ)", jp: "～まで (～まで)", ex: "Wait here <span class='ex-hl'>until</span> I come back." },
-      { word: "whenever", pron: "/wɛnˈɛvər/", kr: "~할 때마다", cn: "每当 (měi dāng)", jp: "～する時はいつでも (～するときはいつでも)", ex: "I smile <span class='ex-hl'>whenever</span> I see a puppy." },
-      { word: "wherever", pron: "/wɛrˈɛvər/", kr: "~하는 곳은 어디든", cn: "无论哪里 (wú lùn nǎ lǐ)", jp: "どこへでも (どこへでも)", ex: "I will follow you <span class='ex-hl'>wherever</span> you go." },
-      { word: "as soon as", pron: "/æz suːn æz/", kr: "~하자마자", cn: "一...就 (yī...jiù)", jp: "～するとすぐに (～するとすぐに)", ex: "I ran to the door <span class='ex-hl'>as soon as</span> I heard the bell." },
-      { word: "so that", pron: "/soʊ ðæt/", kr: "~할 수 있도록, ~하기 위해서", cn: "为了 (wèi le)", jp: "～するように (～するように)", ex: "Speak loudly <span class='ex-hl'>so that</span> everyone can hear you." },
+      { word: "because", pron: "/bɪˈkɒz/", def: "for the reason that, or explaining why something happened", kr: "~때문에", cn: "因为 (yīn wèi)", jp: "～だから (～だから)", ex: "I am happy <span class='ex-hl'>because</span> today is my birthday." },
+      { word: "since", pron: "/sɪns/", def: "from a past time until now, or because of a certain reason", kr: "~이후로 (시간), ~때문에 (이유)", cn: "自从 (zì cóng), 既然 (jì rán)", jp: "～以来 (～いらい), ～なので (～なので)", ex: "<span class='usage-label'>time</span> I have lived here <span class='ex-hl'>since</span> 2020.<br/><br/><span class='usage-label'>reason</span> <span class='ex-hl'>Since</span> it is cold, wear a jacket." },
+      { word: "as", pron: "/æz/", def: "while something is happening, because, or in the role of", kr: "~할 때 (시간), ~때문에 (이유), ~로서 (자격)", cn: "当...时 (dāng...shí), 因为 (yīn wèi), 作为 (zuò wéi)", jp: "～する時 (～するとき), ～なので (～なので), ～として (～として)", ex: "<span class='usage-label'>time</span> I saw him <span class='ex-hl'>as</span> I was leaving.<br/><br/><span class='usage-label'>reason</span> <span class='ex-hl'>As</span> it was raining, we stayed home.<br/><br/><span class='usage-label'>role</span> She works <span class='ex-hl'>as</span> a teacher." },
+      { word: "although", pron: "/ɔːlˈðoʊ/", def: "even though, or in spite of the fact that", kr: "비록 ~일지라도", cn: "虽然 (suī rán)", jp: "～だけれども (～だけれども)", ex: "<span class='ex-hl'>Although</span> he was small, he was very strong." },
+      { word: "though", pron: "/ðoʊ/", def: "despite the fact that, used to show a contrast", kr: "비록 ~일지라도, ~지만", cn: "尽管 (jǐn guǎn)", jp: "～だけれども (～だけれども)", ex: "I liked the movie, <span class='ex-hl'>though</span> it was long." },
+      { word: "even though", pron: "/ˈiːvən ðoʊ/", def: "stronger form of although, used to show a surprising contrast", kr: "~임에도 불구하고", cn: "即使 (jí shǐ)", jp: "～であるのに (～であるのに)", ex: "<span class='ex-hl'>Even though</span> I was full, I still ate dessert." },
+      { word: "even if", pron: "/ˈiːvən ɪf/", def: "whether or not something happens, showing condition", kr: "비록 ~해도", cn: "即使 (jí shǐ)", jp: "たとえ～でも (たとえ～でも)", ex: "I will go to the park <span class='ex-hl'>even if</span> it rains." },
+      { word: "if", pron: "/ɪf/", def: "on the condition that, or in the event that", kr: "만약 ~라면", cn: "如果 (rú guǒ)", jp: "もし～なら (もし～なら)", ex: "<span class='ex-hl'>If</span> you study hard, you will pass the test." },
+      { word: "unless", pron: "/ənˈlɛs/", def: "except under the condition that, or if not", kr: "만약 ~하지 않는다면", cn: "除非 (chú fēi)", jp: "もし～でなければ (もし～でなければ)", ex: "You cannot play outside <span class='ex-hl'>unless</span> you finish your homework." },
+      { word: "when", pron: "/wɛn/", def: "at the time that a specific event occurs", kr: "~할 때", cn: "当...时 (dāng...shí)", jp: "～する時 (～するとき)", ex: "I will call you <span class='ex-hl'>when</span> I get home." },
+      { word: "while", pron: "/waɪl/", def: "during the time that something else happens, or showing contrast", kr: "~하는 동안 (시간), ~인 반면에 (대조)", cn: "当...时候 (dāng...shí hòu), 然而 (rán ér)", jp: "～する間に (～するあいだに), 一方で (いっぽうで)", ex: "<span class='usage-label'>time</span> I read a book <span class='ex-hl'>while</span> I was waiting.<br/><br/><span class='usage-label'>contrast</span> I like apples, <span class='ex-hl'>while</span> he likes bananas." },
+      { word: "before", pron: "/bɪˈfɔːr/", def: "earlier than a specific time or action", kr: "~하기 전에", cn: "在...之前 (zài...zhī qián)", jp: "～の前に (～のまえに)", ex: "Wash your hands <span class='ex-hl'>before</span> you eat." },
+      { word: "after", pron: "/ˈæftər/", def: "later than a specific time or action", kr: "~한 후에", cn: "在...之后 (zài...zhī hòu)", jp: "～の後に (～のあとに)", ex: "We will play <span class='ex-hl'>after</span> lunch." },
+      { word: "until / till", pron: "/ənˈtɪl/", def: "up to the time of a certain event", kr: "~할 때까지", cn: "直到...为止 (zhí dào...wéi zhǐ)", jp: "～まで (～まで)", ex: "Wait here <span class='ex-hl'>until</span> I come back." },
+      { word: "whenever", pron: "/wɛnˈɛvər/", def: "every time that, or at whatever time", kr: "~할 때마다", cn: "每当 (měi dāng)", jp: "～する時はいつでも (～するときはいつでも)", ex: "I smile <span class='ex-hl'>whenever</span> I see a puppy." },
+      { word: "wherever", pron: "/wɛrˈɛvər/", def: "in or to whatever place or location", kr: "~하는 곳은 어디든", cn: "无论哪里 (wú lùn nǎ lǐ)", jp: "どこへでも (どこへでも)", ex: "I will follow you <span class='ex-hl'>wherever</span> you go." },
+      { word: "as soon as", pron: "/æz suːn æz/", def: "at the very moment when an action happens", kr: "~하자마자", cn: "一...就 (yī...jiù)", jp: "～するとすぐに (～するとすぐに)", ex: "I ran to the door <span class='ex-hl'>as soon as</span> I heard the bell." },
+      { word: "so that", pron: "/soʊ ðæt/", def: "in order that, or to make a purpose possible", kr: "~할 수 있도록, ~하기 위해서", cn: "为了 (wèi le)", jp: "～するように (～するように)", ex: "Speak loudly <span class='ex-hl'>so that</span> everyone can hear you." },
       
       // Correlative Conjunctions
-      { word: "both A and B", pron: "/boʊθ eɪ ænd biː/", kr: "A와 B 둘 다", cn: "A和B都 (A hé B dōu)", jp: "AとBの両方 (A と B のりょうほう)", ex: "I like <span class='ex-hl'>both</span> math <span class='ex-hl'>and</span> science." },
-      { word: "either A or B", pron: "/ˈiːðər eɪ ɔːr biː/", kr: "A나 B 둘 중 하나", cn: "要么A要么B (yào me A yào me B)", jp: "AかBのどちらか (A か B のどちらか)", ex: "You can choose <span class='ex-hl'>either</span> cake <span class='ex-hl'>or</span> ice cream." },
-      { word: "neither A nor B", pron: "/ˈniːðər eɪ nɔːr biː/", kr: "A도 B도 아닌", cn: "既不是A也不是B (jì bù shì A yě bù shì B)", jp: "AでもBでもない (A でも B でもない)", ex: "He likes <span class='ex-hl'>neither</span> rain <span class='ex-hl'>nor</span> snow." },
-      { word: "not only A but also B", pron: "/nɒt ˈoʊnli eɪ bʌt ˈɔːlsoʊ biː/", kr: "A뿐만 아니라 B도", cn: "不仅A而且B (bù jǐn A ér qiě B)", jp: "AだけでなくBも (A だけでなく B も)", ex: "She is <span class='ex-hl'>not only</span> smart <span class='ex-hl'>but also</span> kind." },
+      { word: "both A and B", pron: "/boʊθ eɪ ænd biː/", def: "used to include two things or people together", kr: "A와 B 둘 다", cn: "A和B都 (A hé B dōu)", jp: "AとBの両方 (A と B のりょうほう)", ex: "I like <span class='ex-hl'>both</span> math <span class='ex-hl'>and</span> science." },
+      { word: "either A or B", pron: "/ˈiːðər eɪ ɔːr biː/", def: "used to show a choice between two options", kr: "A나 B 둘 중 하나", cn: "要么A要么B (yào me A yào me B)", jp: "AかBのどちらか (A か B のどちらか)", ex: "You can choose <span class='ex-hl'>either</span> cake <span class='ex-hl'>or</span> ice cream." },
+      { word: "neither A nor B", pron: "/ˈniːðər eɪ nɔːr biː/", def: "used to exclude both options or show a double negative", kr: "A도 B도 아닌", cn: "既不是A也不是B (jì bù  shì A yě bù  shì B)", jp: "A&Bともに~ない", ex: "He likes <span class='ex-hl'>neither</span> rain <span class='ex-hl'>nor</span> snow." },
+      { word: "not only A but also B", pron: "/nɒt ˈoʊnli eɪ bʌt ˈɔːlsoʊ biː/", def: "used to include both things, adding extra focus on the second one", kr: "A뿐만 아니라 B도", cn: "不仅A而且B (bù jǐn A ér qiě B)", jp: "AだけでなくBも (A だけでなく B も)", ex: "She is <span class='ex-hl'>not only</span> smart <span class='ex-hl'>but also</span> kind." },
       
       // Academic Connectors
-      { word: "therefore", pron: "/ˈðɛrˌfɔːr/", kr: "따라서, 그러므로", cn: "因此 (yīn cǐ)", jp: "したがって (したがって)", ex: "It is very cold outside; <span class='ex-hl'>therefore</span>, you need a heavy coat." },
-      { word: "however", pron: "/haʊˈɛvər/", kr: "그러나", cn: "然而 (rán ér)", jp: "しかしながら (しかしながら)", ex: "I love sunny days. <span class='ex-hl'>However</span>, we need rain for the plants." },
-      { word: "moreover", pron: "/mɔːrˈoʊvər/", kr: "게다가", cn: "此外 (cǐ wài)", jp: "その上 (そのうえ)", ex: "Reading is fun; <span class='ex-hl'>moreover</span>, it helps you learn new words." },
-      { word: "furthermore", pron: "/ˈfɜːrðərˌmɔːr/", kr: "더 나아가서", cn: "此外 (cǐ wài)", jp: "さらに (さらに)", ex: "Eating vegetables is healthy. <span class='ex-hl'>Furthermore</span>, they taste good." },
-      { word: "in addition", pron: "/ɪn əˈdɪʃən/", kr: "추가로", cn: "另外 (lìng wài)", jp: "加えて (くわえて)", ex: "I finished my homework. <span class='ex-hl'>In addition</span>, I cleaned my room." },
-      { word: "on the other hand", pron: "/ɒn ðə ˈʌðər hænd/", kr: "반면에", cn: "另一方面 (lìng yī fāng miàn)", jp: "一方で (いっぽうで)", ex: "Winter is very cold. <span class='ex-hl'>On the other hand</span>, summer is very hot." },
-      { word: "as a result", pron: "/æz ə rɪˈzʌlt/", kr: "결과적으로", cn: "结果 (jié guǒ)", jp: "結果として (けっかとして)", ex: "He studied hard. <span class='ex-hl'>As a result</span>, he got a good grade." },
-      { word: "for example", pron: "/fɔːr ɪɡˈzæmpəl/", kr: "예를 들어", cn: "例如 (lì rú)", jp: "例えば (たとえば)", ex: "I like sweet fruits. <span class='ex-hl'>For example</span>, I love strawberries." },
-      { word: "in fact", pron: "/ɪn fækt/", kr: "사실은", cn: "事实上 (shì shí shàng)", jp: "実際には (じっさいには)", ex: "It looks like a fish. <span class='ex-hl'>In fact</span>, it is a mammal." },
-      { word: "instead", pron: "/ɪnˈstɛd/", kr: "대신에", cn: "代替 (dài tì)", jp: "代わりに (かわりに)", ex: "I didn't buy juice. I bought water <span class='ex-hl'>instead</span>." },
+      { word: "therefore", pron: "/ˈðɛrˌfɔːr/", def: "for that reason, consequently, or as a logical result", kr: "따라서, 그러므로", cn: "因此 (yīn cǐ)", jp: "したがって (したがって)", ex: "It is very cold outside; <span class='ex-hl'>therefore</span>, you need a heavy coat." },
+      { word: "however", pron: "/haʊˈɛvər/", def: "but, despite this, or on the other hand", kr: "그러나", cn: "然而 (rán ér)", jp: "しかしながら (しかしながら)", ex: "I love sunny days. <span class='ex-hl'>However</span>, we need rain for the plants." },
+      { word: "moreover", pron: "/mɔːrˈoʊvər/", def: "also, in addition to what has already been stated", kr: "게다가", cn: "此外 (cǐ wài)", jp: "その上 (そのうえ)", ex: "Reading is fun; <span class='ex-hl'>moreover</span>, it helps you learn new words." },
+      { word: "furthermore", pron: "/ˈfɜːrðərˌmɔːr/", def: "in addition to what has been said, also (very formal)", kr: "더 나아가서", cn: "此外 (cǐ wài)", jp: "さらに (さらに)", ex: "Eating vegetables is healthy. <span class='ex-hl'>Furthermore</span>, they taste good." },
+      { word: "in addition", pron: "/ɪn əˈdɪʃən/", def: "added to what already exists, as an extra fact", kr: "추가로", cn: "另外 (lìng wài)", jp: "加えて (くわえて)", ex: "I finished my homework. <span class='ex-hl'>In addition</span>, I cleaned my room." },
+      { word: "on the other hand", pron: "/ɒn ðə ˈʌðər hænd/", kr: "used to introduce a different or opposite point of view", cn: "另一方面 (lìng yī fāng miàn)", jp: "一方で (いっぽうで)", ex: "Winter is very cold. <span class='ex-hl'>On the other hand</span>, summer is very hot." },
+      { word: "as a result", pron: "/æz ə rɪˈzʌlt/", def: "consequently, or because of something that happened earlier", kr: "결과적으로", cn: "结果 (jié guǒ)", jp: "結果として (けっかとして)", ex: "He studied hard. <span class='ex-hl'>As a result</span>, he got a good grade." },
+      { word: "for example", pron: "/fɔːr ɪɡˈzæmpəl/", def: "used to introduce a supporting case or instance", kr: "예를 들어", cn: "例如 (lì rú)", jp: "例えば (たとえば)", ex: "I like sweet fruits. <span class='ex-hl'>For example</span>, I love strawberries." },
+      { word: "in fact", pron: "/ɪn fækt/", def: "actually, in reality, or used to emphasize a truth", kr: "사실은", cn: "事实上 (shì shí shàng)", jp: "実際には (じっさいには)", ex: "It looks like a fish. <span class='ex-hl'>In fact</span>, it is a mammal." },
+      { word: "instead", pron: "/ɪnˈstɛd/", def: "in place of someone or something else", kr: "대신에", cn: "代替 (dài tì)", jp: "代わりに (かわりに)", ex: "I didn't buy juice. I bought water <span class='ex-hl'>instead</span>." },
 
       // Prepositions (Combined Place, Time, Direction)
-      { word: "in", pron: "/ɪn/", kr: "~안에 (장소), ~에 (시간)", cn: "在...里面 (zài...lǐ miàn), 在...期间 (zài...qī jiān)", jp: "～の中に (～のなかに), ～に (～に)", ex: "<span class='usage-label'>place</span> The cat is <span class='ex-hl'>in</span> the box.<br/><br/><span class='usage-label'>time</span> We go to school <span class='ex-hl'>in</span> the morning." },
-      { word: "on", pron: "/ɒn/", kr: "~위에 표면 (장소), ~에 (날짜/요일)", cn: "在...上面 (zài...shàng miàn), 在...日期 (zài...rì qī)", jp: "～の上に (～のうえに), ～に (～に)", ex: "<span class='usage-label'>place</span> The book is <span class='ex-hl'>on</span> the table.<br/><br/><span class='usage-label'>time</span> I will see you <span class='ex-hl'>on</span> Monday." },
-      { word: "at", pron: "/æt/", kr: "~에 (특정 장소), ~에 (정확한 시각)", cn: "在...地点 (zài...dì diǎn), 在...时刻 (zài...shí kè)", jp: "～で (～で), ～に (～に)", ex: "<span class='usage-label'>place</span> She is waiting <span class='ex-hl'>at</span> the bus stop.<br/><br/><span class='usage-label'>time</span> The movie starts <span class='ex-hl'>at</span> 3 PM." },
-      { word: "under", pron: "/ˈʌndər/", kr: "~아래에", cn: "在...下面 (zài...xià miàn)", jp: "～の下に (～のしたに)", ex: "The dog is sleeping <span class='ex-hl'>under</span> the desk." },
-      { word: "over", pron: "/ˈoʊvər/", kr: "~너머, ~위에 (덮고 있거나 떨어진)", cn: "在...上方 (zài...shàng fāng)", jp: "～を越えて (～をこえて)", ex: "The bird flew <span class='ex-hl'>over</span> the house." },
-      { word: "above", pron: "/əˈbʌv/", kr: "~보다 위에", cn: "在...之上 (zài...zhī shàng)", jp: "～より上に (～よりうえに)", ex: "The picture hangs <span class='ex-hl'>above</span> the bed." },
-      { word: "below", pron: "/bɪˈloʊ/", kr: "~보다 아래에", cn: "在...之下 (zài...zhī xià)", jp: "～より下に (～よりしたに)", ex: "The temperature dropped <span class='ex-hl'>below</span> zero." },
-      { word: "behind", pron: "/bɪˈhaɪnd/", kr: "~뒤에", cn: "在...后面 (zài...hòu miàn)", jp: "～の後ろに (～のうしろに)", ex: "The boy hid <span class='ex-hl'>behind</span> the tree." },
-      { word: "in front of", pron: "/ɪn frʌnt ɒv/", kr: "~앞에", cn: "在...前面 (zài...qián miàn)", jp: "～の前に (～のまえに)", ex: "There is a car <span class='ex-hl'>in front of</span> the house." },
-      { word: "next to", pron: "/nɛkst tuː/", kr: "~옆에", cn: "在...旁边 (zài...páng biān)", jp: "～の隣に (～のとなりに)", ex: "I sit <span class='ex-hl'>next to</span> my best friend." },
-      { word: "beside", pron: "/bɪˈsaɪd/", kr: "~곁에, ~옆에", cn: "在...旁边 (zài...páng biān)", jp: "～のそばに (～のそばに)", ex: "The chair is <span class='ex-hl'>beside</span> the window." },
-      { word: "between", pron: "/bɪˈtwiːn/", kr: "(둘) 사이에", cn: "在...之间 (zài...zhī jiān)", jp: "～の間に (～のあいだに)", ex: "The letter 'B' is <span class='ex-hl'>between</span> 'A' and 'C'." },
-      { word: "among", pron: "/əˈmʌŋ/", kr: "(셋 이상) 사이에, 중에", cn: "在...之中 (zài...zhī zhōng)", jp: "～の中に (～のなかに)", ex: "I found my pen <span class='ex-hl'>among</span> the books." },
-      { word: "inside", pron: "/ɪnˈsaɪd/", kr: "안쪽에", cn: "在...里面 (zài...lǐ miàn)", jp: "内側に (うちがわに)", ex: "It is warm <span class='ex-hl'>inside</span> the house." },
-      { word: "outside", pron: "/ˈaʊtˌsaɪd/", kr: "바깥에", cn: "在...外面 (zài...wài miàn)", jp: "外側に (そとがわに)", ex: "We play games <span class='ex-hl'>outside</span>." },
-      { word: "against", pron: "/əˈɡɛnst/", kr: "~에 기대어, ~에 맞서서", cn: "靠着, 反对 (kào zhe, fǎn duì)", jp: "～に寄りかかって (～によりかかって)", ex: "Lean the bike <span class='ex-hl'>against</span> the wall." },
-      { word: "beneath", pron: "/bɪˈniːθ/", kr: "~의 바로 밑에", cn: "在...正下方 (zài...zhèng xià fāng)", jp: "～の下に (～のしたに)", ex: "The treasure is buried <span class='ex-hl'>beneath</span> the sand." },
-      { word: "beyond", pron: "/bɪˈjɒnd/", kr: "~을 넘어, ~너머에", cn: "超越 (chāo yuè)", jp: "～の向こうに (～のむこうに)", ex: "The mountains are <span class='ex-hl'>beyond</span> the river." },
+      { word: "in", pron: "/ɪn/", def: "inside a container or place, or within a specific month, year, or time period", kr: "~안에 (장소), ~에 (시간)", cn: "在...里面 (zài...lǐ miàn), 在...期间 (zài...qī jiān)", jp: "～の中に (～のなかに), ～に (～に)", ex: "<span class='usage-label'>place</span> The cat is <span class='ex-hl'>in</span> the box.<br/><br/><span class='usage-label'>time</span> We go to school <span class='ex-hl'>in</span> the morning." },
+      { word: "on", pron: "/ɒn/", def: "resting on a surface, or happening on a specific day or date", kr: "~위에 표면 (장소), ~에 (날짜/요일)", cn: "在...上面 (zài...shàng miàn), 在...日期 (zài...rì qī)", jp: "～の上に (～のうえに), ～に (～に)", ex: "<span class='usage-label'>place</span> The book is <span class='ex-hl'>on</span> the table.<br/><br/><span class='usage-label'>time</span> I will see you <span class='ex-hl'>on</span> Monday." },
+      { word: "at", pron: "/æt/", def: "used to show a specific point, location, or exact time", kr: "~에 (특정 장소), ~에 (정확한 시각)", cn: "在...地点 (zài...dì diǎn), 在...时刻 (zài...shí kè)", jp: "～で (～で), ～に (～に)", ex: "<span class='usage-label'>place</span> She is waiting <span class='ex-hl'>at</span> the bus stop.<br/><br/><span class='usage-label'>time</span> The movie starts <span class='ex-hl'>at</span> 3 PM." },
+      { word: "under", pron: "/ˈʌndər/", def: "below or lower than another object", kr: "~아래에", cn: "在...下面 (zài...xià miàn)", jp: "～の下に (～のしたに)", ex: "The dog is sleeping <span class='ex-hl'>under</span> the desk." },
+      { word: "over", pron: "/ˈoʊvər/", def: "above or higher than something else, or across a space", kr: "~너머, ~위에 (덮고 있거나 떨어진)", cn: "在...上方 (zài...shàng fāng)", jp: "～を越えて (～をこえて)", ex: "The bird flew <span class='ex-hl'>over</span> the house." },
+      { word: "above", pron: "/əˈbʌv/", def: "higher than another object, but not directly touching or over it", kr: "~보다 위에", cn: "在...之上 (zài...zhī shàng)", jp: "～より上に (～よりうえに)", ex: "The picture hangs <span class='ex-hl'>above</span> the bed." },
+      { word: "below", pron: "/bɪ/ˈloʊ/", def: "lower than another object, or lower than a baseline", kr: "~보다 아래에", cn: "在...之下 (zài...zhī xià)", jp: "～より下に (～よりしたに)", ex: "The temperature dropped <span class='ex-hl'>below</span> zero." },
+      { word: "behind", pron: "/bɪˈhaɪnd/", def: "at the back of someone or something", kr: "~뒤에", cn: "在...后面 (zài...hòu miàn)", jp: "～の後ろに (～のうしろに)", ex: "The boy hid <span class='ex-hl'>behind</span> the tree." },
+      { word: "in front of", pron: "/ɪn frʌnt ɒv/", def: "close to the forward part of someone or something", kr: "~앞에", cn: "在...前面 (zài...qián miàn)", jp: "～の前に (～のまえに)", ex: "There is a car <span class='ex-hl'>in front of</span> the house." },
+      { word: "next to", pron: "/nɛkst tuː/", def: "directly beside or side-by-side with someone or something", kr: "~옆에", cn: "在...旁边 (zài...páng biān)", jp: "～の隣に (～のとなりに)", ex: "I sit <span class='ex-hl'>next to</span> my best friend." },
+      { word: "beside", pron: "/bɪˈsaɪd/", def: "at the side of, or next to someone or something", kr: "~곁에, ~옆에", cn: "在...旁边 (zài...páng biān)", jp: "～のそばに (～のそばに)", ex: "The chair is <span class='ex-hl'>beside</span> the window." },
+      { word: "between", pron: "/bɪˈtwiːn/", def: "in the middle of two distinct objects, boundaries, or people", kr: "(둘) 사이에", cn: "在...之间 (zài...zhī jiān)", jp: "～の間に (～のあいだに)", ex: "The letter 'B' is <span class='ex-hl'>between</span> 'A' and 'C'." },
+      { word: "among", pron: "/əˈmʌŋ/", def: "in the middle of, or surrounded by three or more items or people", kr: "(셋 이상) 사이에, 중에", cn: "在...之中 (zài...zhī zhōng)", jp: "～の中に (～のなかに)", ex: "I found my pen <span class='ex-hl'>among</span> the books." },
+      { word: "inside", pron: "/ɪnˈsaɪd/", def: "on the inner part of a building, room, or container", kr: "안쪽에", cn: "在...里面 (zài...lǐ miàn)", jp: "内側に (うちがわに)", ex: "It is warm <span class='ex-hl'>inside</span> the house." },
+      { word: "outside", pron: "/ˈaʊtˌsaɪd/", def: "not in or on the inner part of a building, room, or boundary", kr: "바깥에", cn: "在...外面 (zài...wài miàn)", jp: "外側に (そとがわに)", ex: "We play games <span class='ex-hl'>outside</span>." },
+      { word: "against", pron: "/əˈɡɛnst/", def: "resting on, pressing next to, or in opposition to something", kr: "~에 기대어, ~에 맞서서", cn: "靠着, 反对 (kào zhe, fǎn duì)", jp: "～に寄りかかって (～によりかかって)", ex: "Lean the bike <span class='ex-hl'>against</span> the wall." },
+      { word: "beneath", pron: "/bɪˈniːθ/", def: "directly under or below another object", kr: "~의 바로 밑에", cn: "在...正下方 (zài...zhèng xià fāng)", jp: "～の下に (～のしたに)", ex: "The treasure is buried <span class='ex-hl'>beneath</span> the sand." },
+      { word: "beyond", pron: "/bɪˈjɒnd/", def: "on the further side of, or past a certain boundary or limit", kr: "~을 넘어, ~너머에", cn: "超越 (chāo yān)", jp: "～の向こうに (～のむこうに)", ex: "The mountains are <span class='ex-hl'>beyond</span> the river." },
       
-      { word: "to", pron: "/tuː/", kr: "~로, ~을 향해", cn: "向, 去 (xiàng, qù)", jp: "～へ (～へ)", ex: "We walk <span class='ex-hl'>to</span> the park." },
-      { word: "toward(s)", pron: "/tɔːrd(z)/", kr: "~을 향하여", cn: "朝着 (cháo zhe)", jp: "～に向かって (～にむかって)", ex: "The dog ran <span class='ex-hl'>toward</span> me." },
-      { word: "into", pron: "/ˈɪntuː/", kr: "~안으로", cn: "进入 (jìn rù)", jp: "～の中へ (～のなかへ)", ex: "The frog jumped <span class='ex-hl'>into</span> the pond." },
-      { word: "out of", pron: "/aʊt ɒv/", kr: "~밖으로", cn: "从...出来 (cóng...chū lái)", jp: "～から外へ (～からそとへ)", ex: "The bird flew <span class='ex-hl'>out of</span> the cage." },
-      { word: "through", pron: "/θruː/", kr: "~을 통과하여", cn: "穿过 (chuān guò)", jp: "～を通り抜けて (～をとおぬけて)", ex: "The train goes <span class='ex-hl'>through</span> the tunnel." },
-      { word: "across", pron: "/əˈkrɒs/", kr: "~을 가로질러", cn: "穿过, 横跨 (chuān guò, héng kuà)", jp: "～を横切って (～をよこぎって)", ex: "Walk safely <span class='ex-hl'>across</span> the street." },
-      { word: "along", pron: "/əˈlɒŋ/", kr: "~을 따라", cn: "沿着 (yán zhe)", jp: "～に沿って (～にそって)", ex: "We walked <span class='ex-hl'>along</span> the beach." },
-      { word: "around", pron: "/əˈraʊnd/", kr: "~주변에", cn: "在...周围 (zài...zhōu wéi)", jp: "～の周りに (～のまわりに)", ex: "The earth goes <span class='ex-hl'>around</span> the sun." },
-      { word: "onto", pron: "/ˈɒntuː/", kr: "~위로", cn: "到...上面 (dào...shàng miàn)", jp: "～の上へ (～のうえへ)", ex: "The cat jumped <span class='ex-hl'>onto</span> the roof." },
-      { word: "up", pron: "/ʌp/", kr: "위로", cn: "向上 (xiàng shàng)", jp: "上へ (うえへ)", ex: "He climbed <span class='ex-hl'>up</span> the ladder." },
-      { word: "down", pron: "/daʊn/", kr: "아래로", cn: "向下 (xiàng xià)", jp: "下へ (したへ)", ex: "The ball rolled <span class='ex-hl'>down</span> the hill." },
-      { word: "past", pron: "/pæst/", kr: "~을 지나서", cn: "经过 (jīng guò)", jp: "～を過ぎて (～をすぎて)", ex: "We drove <span class='ex-hl'>past</span> the big tree." },
+      { word: "to", pron: "/tuː/", def: "moving in the direction of a person, place, or point", kr: "~로, ~을 향해", cn: "向, 去 (xiàng, qù)", jp: "～へ (～へ)", ex: "We walk <span class='ex-hl'>to</span> the park." },
+      { word: "toward(s)", pron: "/tɔːrd(z)/", def: "moving in the direction of something", kr: "~을 향하여", cn: "朝着 (cháo zhe)", jp: "～に向かって (～にむかって)", ex: "The dog ran <span class='ex-hl'>toward</span> me." },
+      { word: "into", pron: "/ˈɪntuː/", def: "moving to a position inside or within a place", kr: "~안으로", cn: "进入 (jìn rù)", jp: "～の中へ (～のなかへ)", ex: "The frog jumped <span class='ex-hl'>into</span> the pond." },
+      { word: "out of", pron: "/aʊt ɒv/", def: "moving from the inside of something to the outside", kr: "~밖으로", cn: "从...出来 (cóng...chū lái)", jp: "～から外へ (～からそとへ)", ex: "The bird flew <span class='ex-hl'>out of</span> the cage." },
+      { word: "through", pron: "/θruː/", def: "entering on one side of an opening and exiting the other side", kr: "~을 통과하여", cn: "穿过 (chuān guò)", jp: "～を通り抜けて (～をとおぬけて)", ex: "The train goes <span class='ex-hl'>through</span> the tunnel." },
+      { word: "across", pron: "/əˈkrɒs/", def: "from one side of a street, river, or space to the other side", kr: "~을 가로질러", cn: "穿过, 横跨 (chuān guò, héng kuà)", jp: "～を横切って (～をよこぎって)", ex: "Walk safely <span class='ex-hl'>across</span> the street." },
+      { word: "along", pron: "/əˈlɒŋ/", def: "moving in a line parallel to the edge or path of something", kr: "~을 따라", cn: "沿着 (yán zhe)", jp: "～に沿って (～にそって)", ex: "We walked <span class='ex-hl'>along</span> the beach." },
+      { word: "around", pron: "/əˈraʊnd/", def: "moving in a circular path or surrounding something", kr: "~주변에", cn: "在...周围 (zài...zhōu wéi)", jp: "～の周りに (～のまわりに)", ex: "The earth goes <span class='ex-hl'>around</span> the sun." },
+      { word: "onto", pron: "/ˈɒntuː/", def: "moving to a position on a surface", kr: "~위로", cn: "到...上面 (dào...shàng miàn)", jp: "～の上へ (～のうえへ)", ex: "The cat jumped <span class='ex-hl'>onto</span> the roof." },
+      { word: "up", pron: "/ʌp/", def: "moving toward a higher position, level, or place", kr: "위로", cn: "向上 (xiàng shàng)", jp: "上へ (うえへ)", ex: "He climbed <span class='ex-hl'>up</span> the ladder." },
+      { word: "down", pron: "/daʊn/", def: "moving toward a lower position, level, or place", kr: "아래로", cn: "向下 (xiàng xià)", jp: "下へ (したへ)", ex: "The ball rolled <span class='ex-hl'>down</span> the hill." },
+      { word: "past", pron: "/pæst/", def: "going beyond a certain place, person, or point", kr: "~을 지나서", cn: "经过 (jīng guò)", jp: "～を過ぎて (～をすぎて)", ex: "We drove <span class='ex-hl'>past</span> the big tree." },
       
-      { word: "during", pron: "/ˈdjʊərɪŋ/", kr: "~하는 동안", cn: "在...期间 (zài...qī jiān)", jp: "～の間に (～のあいだに)", ex: "We stayed quiet <span class='ex-hl'>during</span> the movie." },
-      { word: "by", pron: "/baɪ/", kr: "~까지 (시간 완료), ~에 의하여 (수단)", cn: "在...之前 (zài...zhī qián), 乘坐 (chéng zuò)", jp: "～までに (～までに), ～によって (～によって)", ex: "<span class='usage-label'>time</span> Finish your work <span class='ex-hl'>by</span> 5 PM.<br/><br/><span class='usage-label'>method</span> I go to school <span class='ex-hl'>by</span> bus." },
-      { word: "from", pron: "/frɒm/", kr: "~부터, ~로부터", cn: "从 (cóng)", jp: "～から (～から)", ex: "I got a letter <span class='ex-hl'>from</span> my friend." },
-      { word: "within", pron: "/wɪˈðɪn/", kr: "~이내에", cn: "在...之内 (zài...zhī nèi)", jp: "～以内に (～いないに)", ex: "You must finish the quiz <span class='ex-hl'>within</span> ten minutes." },
+      { word: "during", pron: "/ˈdjʊərɪŋ/", def: "all through the time of a certain event or period", kr: "~하는 동안", cn: "在...期间 (zài...qī jiān)", jp: "～の間に (～のあいだに)", ex: "We stayed quiet <span class='ex-hl'>during</span> the movie." },
+      { word: "by", pron: "/baɪ/", def: "not later than a specific time (time), or by means of (method)", kr: "~까지 (시간 완료), ~에 의하여 (수단)", cn: "在...之前 (zài...zhī qián), 乘坐 (chéng zuò)", jp: "～までに (～までに), ～によって (～によって)", ex: "<span class='usage-label'>time</span> Finish your work <span class='ex-hl'>by</span> 5 PM.<br/><br/><span class='usage-label'>method</span> I go to school <span class='ex-hl'>by</span> bus." },
+      { word: "from", pron: "/frɒm/", def: "starting at a specific place, time, or source", kr: "~부터, ~로부터", cn: "从 (cóng)", jp: "～から (～から)", ex: "I got a letter <span class='ex-hl'>from</span> my friend." },
+      { word: "within", pron: "/wɪˈðɪn/", def: "inside the limits of a specific time or distance", kr: "~이내에", cn: "在...之内 (zài...zhī nèi)", jp: "～以内に (～いないに)", ex: "You must finish the quiz <span class='ex-hl'>within</span> ten minutes." },
       
-      { word: "with", pron: "/wɪð/", kr: "~와 함께, ~을 가지고", cn: "和, 用 (hé, yòng)", jp: "～と一緒に (～といっしょに)", ex: "I play outside <span class='ex-hl'>with</span> my friends." },
-      { word: "without", pron: "/wɪˈðaʊt/", kr: "~없이", cn: "没有 (méi yǒu)", jp: "～なしで (～なしで)", ex: "I like to drink tea <span class='ex-hl'>without</span> sugar." },
-      { word: "about", pron: "/əˈbaʊt/", kr: "~에 관하여", cn: "关于 (guān yú)", jp: "～について (～について)", ex: "This book is <span class='ex-hl'>about</span> space and planets." },
-      { word: "of", pron: "/ɒv/", kr: "~의", cn: "的 (de)", jp: "～の (～の)", ex: "Would you like a piece <span class='ex-hl'>of</span> cake?" },
-      { word: "like", pron: "/laɪk/", kr: "~처럼", cn: "像 (xiàng)", jp: "～のように (～のように)", ex: "He swims very fast, <span class='ex-hl'>like</span> a fish." }
+      { word: "with", pron: "/wɪð/", def: "accompanied by, or using a specific tool or feature", kr: "~와 함께, ~을 가지고", cn: "和, 用 (hé, yòng)", jp: "～と一緒に (～といっしょに)", ex: "I play outside <span class='ex-hl'>with</span> my friends." },
+      { word: "without", pron: "/wɪˈðaʊt/", def: "not having, or not accompanied by something", kr: "~없이", cn: "没有 (méi yīn)", jp: "～なしで (～なしで)", ex: "I like to drink tea <span class='ex-hl'>without</span> sugar." },
+      { word: "about", pron: "/əˈbaʊt/", def: "on the subject of, or concerning something", kr: "~에 관하여", cn: "关于 (guān yú)", jp: "～について (～について)", ex: "This book is <span class='ex-hl'>about</span> space and planets." },
+      { word: "of", pron: "/ɒv/", def: "belonging to, or made from a certain material", kr: "~의", cn: "的 (de)", jp: "～の (～の)", ex: "Would you like a piece <span class='ex-hl'>of</span> cake?" },
+      { word: "like", pron: "/laɪk/", def: "similar to, or in the same manner as someone or something", kr: "~처럼", cn: "像 (xiàng)", jp: "～のように (～のように)", ex: "He swims very fast, <span class='ex-hl'>like</span> a fish." }
     ];
 
     function App() {
@@ -273,7 +298,6 @@
 
       // Component to render 3-Language Translations beautifully
       const TranslationBox = ({ langCode, colorTheme, fullText }) => {
-        // Since we combined meanings, we just output the full translated text.
         return (
           <div className={`flex flex-col sm:flex-row items-center sm:items-start gap-3 p-3 sm:p-4 rounded-xl border-2 ${colorTheme.bg} ${colorTheme.border}`}>
             <span className={`px-2 py-1 ${colorTheme.badgeBg} ${colorTheme.text} font-black rounded-lg text-sm tracking-widest shrink-0 mt-0.5`}>
@@ -326,7 +350,7 @@
                 <span className="text-xs sm:text-sm text-slate-500 font-bold">
                   {inReviewSession 
                     ? "You must answer 'O' for all these words to continue."
-                    : "Collect 5 'X' marks to trigger a review session."}
+                    : "Get 5 'X' marks to trigger a review session."}
                 </span>
               </div>
               
@@ -391,9 +415,17 @@
                   <TranslationBox langCode="JP" colorTheme={colorThemes.jp} fullText={currentWord.jp} />
                 </div>
                 
-                {/* Example Sentences with usages */}
+                {/* Example Sentences & English Definition inside the gray box (Updated) */}
                 <div className="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 sm:p-8 mb-4 text-left pb-12">
-                   <span className="font-black uppercase tracking-widest text-slate-400 text-sm block mb-4 border-b-2 border-slate-200 pb-2">Examples</span>
+                   {/* English Definition Box at the top of the gray section */}
+                   <div className="mb-5 pb-4 border-b-2 border-slate-200">
+                     <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block mb-1">English Definition</span>
+                     <p className="text-lg sm:text-xl font-bold text-slate-700 leading-snug">
+                       {currentWord.def}
+                     </p>
+                   </div>
+                   
+                   <span className="font-black uppercase tracking-widest text-slate-400 text-sm block mb-4">Examples</span>
                    <div className="text-xl sm:text-2xl leading-loose font-serif text-slate-800" dangerouslySetInnerHTML={{ __html: currentWord.ex }} />
                 </div>
 
@@ -447,6 +479,5 @@
     const root = ReactDOM.createRoot(document.getElementById('root'));
     root.render(<App />);
   </script>
-
 </body>
 </html>
